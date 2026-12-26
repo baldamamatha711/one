@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyShop - E-Commerce</title>
+    <title>ShopEasy - Online Shopping</title>
 
     <style>
         * {
@@ -20,57 +20,92 @@
         }
 
         header {
-            background: #172554;
+            background: #232f3e;
             color: white;
-            padding: 20px 5%;
+            padding: 18px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         header h1 {
-            color: #facc15;
+            color: #ff9900;
         }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
+        .search {
+            padding: 10px;
+            width: 280px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .cart-btn {
+            background: #ff9900;
+            color: #222;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
         }
 
         .hero {
-            background: linear-gradient(120deg, #2563eb, #172554);
+            background: linear-gradient(120deg, #1d3557, #457b9d);
             color: white;
             text-align: center;
-            padding: 65px 20px;
+            padding: 55px 20px;
         }
 
         .hero h2 {
-            font-size: 36px;
-            margin-bottom: 15px;
+            font-size: 35px;
+            margin-bottom: 12px;
         }
 
         .container {
-            padding: 40px 5%;
+            padding: 30px 5%;
         }
 
-        .container h2 {
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 25px;
+        }
+
+        .filters button {
+            padding: 10px 20px;
+            border: none;
+            background: #232f3e;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            background: #ff9900;
+            color: black;
         }
 
         .products {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
         }
 
         .product {
             background: white;
-            padding: 20px;
             border-radius: 10px;
+            padding: 15px;
             text-align: center;
             box-shadow: 0 3px 12px #00000015;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
         }
 
         .product img {
@@ -80,57 +115,65 @@
         }
 
         .product h3 {
-            margin: 15px 0;
+            margin: 12px 0;
         }
 
         .price {
-            color: #2563eb;
+            color: #e63946;
             font-size: 20px;
             font-weight: bold;
             margin: 12px;
         }
 
-        button {
-            background: #2563eb;
-            color: white;
+        .product button {
+            background: #ff9900;
             border: none;
-            padding: 11px 18px;
+            padding: 10px 20px;
             border-radius: 5px;
             cursor: pointer;
+            font-weight: bold;
         }
 
-        button:hover {
-            background: #172554;
-        }
-
-        .cart {
+        .cart-section {
             background: white;
-            padding: 25px;
             margin-top: 35px;
+            padding: 25px;
             border-radius: 10px;
         }
 
         .cart-item {
             display: flex;
             justify-content: space-between;
-            gap: 10px;
-            padding: 12px 0;
+            align-items: center;
+            gap: 12px;
             border-bottom: 1px solid #ddd;
+            padding: 15px 0;
         }
 
-        .remove {
-            background: #dc2626;
-            padding: 6px 10px;
+        .cart-item button {
+            padding: 5px 10px;
+            cursor: pointer;
         }
 
         .total {
+            text-align: right;
+            margin-top: 20px;
             font-size: 22px;
             font-weight: bold;
-            margin-top: 20px;
+        }
+
+        .checkout {
+            background: #198754;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
         }
 
         footer {
-            background: #172554;
+            background: #232f3e;
             color: white;
             text-align: center;
             padding: 20px;
@@ -139,16 +182,15 @@
 
         @media(max-width: 600px) {
             header {
-                flex-direction: column;
-                gap: 15px;
+                justify-content: center;
             }
 
-            nav a {
-                margin: 0 8px;
+            .search {
+                width: 100%;
             }
 
             .hero h2 {
-                font-size: 27px;
+                font-size: 26px;
             }
         }
     </style>
@@ -156,210 +198,251 @@
 
 <body>
 
-    <header>
-        <h1>MyShop</h1>
+<header>
+    <h1>ShopEasy</h1>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
-        </nav>
-    </header>
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search products..."
+        oninput="displayProducts()"
+    >
 
-    <section class="hero" id="home">
-        <h2>Welcome to MyShop</h2>
-        <p>Best Products at Best Prices!</p>
-    </section>
+    <button class="cart-btn" onclick="showCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+</header>
 
-    <section class="container" id="products">
+<section class="hero">
+    <h2>Welcome to ShopEasy</h2>
+    <p>Discover amazing products at the best prices!</p>
+</section>
 
-        <h2>Our Products</h2>
+<div class="container">
 
-        <div class="products" id="product-list"></div>
+    <h2 style="text-align:center;margin-bottom:20px;">
+        Our Products
+    </h2>
 
-    </section>
+    <div class="filters">
+        <button onclick="filterProducts('All')">All</button>
+        <button onclick="filterProducts('Electronics')">Electronics</button>
+        <button onclick="filterProducts('Fashion')">Fashion</button>
+        <button onclick="filterProducts('Accessories')">Accessories</button>
+    </div>
 
-    <section class="container" id="cart">
+    <div class="products" id="productList"></div>
 
-        <div class="cart">
+    <section class="cart-section" id="cartSection">
+        <h2>Shopping Cart</h2>
 
-            <h2>Shopping Cart</h2>
-
-            <div id="cart-items">
-                Your cart is empty.
-            </div>
-
-            <div class="total">
-                Total: ₹<span id="total">0</span>
-            </div>
-
-            <br>
-
-            <button onclick="checkout()">
-                Proceed to Checkout
-            </button>
-
+        <div id="cartItems">
+            <p>Your cart is empty.</p>
         </div>
 
+        <div class="total">
+            Total: ₹<span id="total">0</span>
+        </div>
+
+        <button class="checkout" onclick="checkout()">
+            Proceed to Checkout
+        </button>
     </section>
 
-    <footer>
-        <p>© 2026 MyShop. All Rights Reserved.</p>
-    </footer>
+</div>
 
-    <script>
+<footer>
+    <p>© 2026 ShopEasy. All Rights Reserved.</p>
+    <p>Contact: support@shopeasy.com</p>
+</footer>
 
-        const products = [
-            {
-                id: 1,
-                name: "Laptop",
-                price: 55000,
-                image: "https://placehold.co/300x200?text=Laptop"
-            },
-            {
-                id: 2,
-                name: "Smartphone",
-                price: 25000,
-                image: "https://placehold.co/300x200?text=Phone"
-            },
-            {
-                id: 3,
-                name: "Headphones",
-                price: 2000,
-                image: "https://placehold.co/300x200?text=Headphones"
-            },
-            {
-                id: 4,
-                name: "Smart Watch",
-                price: 3500,
-                image: "https://placehold.co/300x200?text=Watch"
-            }
-        ];
+<script>
 
-        let cart = [];
+const products = [
+    {
+        id: 1,
+        name: "Wireless Headphones",
+        category: "Electronics",
+        price: 1999,
+        image: "https://placehold.co/300x200?text=Headphones"
+    },
+    {
+        id: 2,
+        name: "Smart Watch",
+        category: "Electronics",
+        price: 2499,
+        image: "https://placehold.co/300x200?text=Smart+Watch"
+    },
+    {
+        id: 3,
+        name: "Men's T-Shirt",
+        category: "Fashion",
+        price: 599,
+        image: "https://placehold.co/300x200?text=T-Shirt"
+    },
+    {
+        id: 4,
+        name: "Running Shoes",
+        category: "Fashion",
+        price: 1499,
+        image: "https://placehold.co/300x200?text=Shoes"
+    },
+    {
+        id: 5,
+        name: "Sunglasses",
+        category: "Accessories",
+        price: 799,
+        image: "https://placehold.co/300x200?text=Sunglasses"
+    },
+    {
+        id: 6,
+        name: "Leather Wallet",
+        category: "Accessories",
+        price: 499,
+        image: "https://placehold.co/300x200?text=Wallet"
+    }
+];
 
-        function displayProducts() {
+let cart = [];
+let currentCategory = "All";
 
-            const productList =
-                document.getElementById("product-list");
+function displayProducts() {
+    const search = document.getElementById("search")
+        .value.toLowerCase();
 
-            productList.innerHTML = products.map(product => `
-                <div class="product">
+    const filtered = products.filter(product => {
+        const matchesSearch =
+            product.name.toLowerCase().includes(search);
 
-                    <img src="${product.image}"
-                         alt="${product.name}">
+        const matchesCategory =
+            currentCategory === "All" ||
+            product.category === currentCategory;
 
-                    <h3>${product.name}</h3>
+        return matchesSearch && matchesCategory;
+    });
 
-                    <p class="price">
-                        ₹${product.price.toLocaleString("en-IN")}
-                    </p>
+    const productList = document.getElementById("productList");
 
-                    <button onclick="addToCart(${product.id})">
-                        Add to Cart
-                    </button>
+    productList.innerHTML = "";
 
+    if (filtered.length === 0) {
+        productList.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    filtered.forEach(product => {
+        productList.innerHTML += `
+            <div class="product">
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>${product.category}</p>
+                <div class="price">₹${product.price}</div>
+                <button onclick="addToCart(${product.id})">
+                    Add to Cart
+                </button>
+            </div>
+        `;
+    });
+}
+
+function filterProducts(category) {
+    currentCategory = category;
+    displayProducts();
+}
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name}</span>
+
+                <span>
+                    ₹${item.price} × ${item.quantity}
+                </span>
+
+                <div>
+                    <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                    <button onclick="removeItem(${item.id})">Remove</button>
                 </div>
-            `).join("");
-        }
+            </div>
+        `;
+    });
 
-        function addToCart(id) {
+    document.getElementById("total").textContent = total;
+    document.getElementById("cartCount").textContent = count;
+}
 
-            const product = products.find(p => p.id === id);
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
 
-            const existing = cart.find(item => item.id === id);
+    if (!item) return;
 
-            if (existing) {
-                existing.quantity++;
-            } else {
-                cart.push({
-                    ...product,
-                    quantity: 1
-                });
-            }
+    item.quantity += amount;
 
-            updateCart();
-        }
+    if (item.quantity <= 0) {
+        removeItem(id);
+    } else {
+        updateCart();
+    }
+}
 
-        function removeFromCart(id) {
+function removeItem(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+}
 
-            cart = cart.filter(item => item.id !== id);
+function showCart() {
+    document.getElementById("cartSection")
+        .scrollIntoView({behavior: "smooth"});
+}
 
-            updateCart();
-        }
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
 
-        function updateCart() {
+    alert(
+        "Thank you for shopping with ShopEasy! " +
+        "Your total is ₹" +
+        document.getElementById("total").textContent
+    );
+}
 
-            const cartItems =
-                document.getElementById("cart-items");
+displayProducts();
+updateCart();
 
-            const cartCount =
-                document.getElementById("cart-count");
-
-            const totalElement =
-                document.getElementById("total");
-
-            cartCount.innerText = cart.reduce(
-                (sum, item) => sum + item.quantity, 0
-            );
-
-            if (cart.length === 0) {
-                cartItems.innerHTML = "Your cart is empty.";
-            } else {
-
-                cartItems.innerHTML = cart.map(item => `
-                    <div class="cart-item">
-
-                        <span>
-                            ${item.name} x ${item.quantity}
-                        </span>
-
-                        <span>
-                            ₹${(item.price * item.quantity)
-                                .toLocaleString("en-IN")}
-                        </span>
-
-                        <button class="remove"
-                            onclick="removeFromCart(${item.id})">
-                            Remove
-                        </button>
-
-                    </div>
-                `).join("");
-            }
-
-            const total = cart.reduce(
-                (sum, item) =>
-                    sum + item.price * item.quantity, 0
-            );
-
-            totalElement.innerText =
-                total.toLocaleString("en-IN");
-        }
-
-        function checkout() {
-
-            if (cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
-
-            alert(
-                "Order placed successfully! " +
-                "Total amount: ₹" +
-                cart.reduce(
-                    (sum, item) =>
-                        sum + item.price * item.quantity, 0
-                ).toLocaleString("en-IN")
-            );
-
-            cart = [];
-            updateCart();
-        }
-
-        displayProducts();
-
-    </script>
+</script>
 
 </body>
 </html>

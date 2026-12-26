@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopEase - Online Shopping</title>
+    <title>MyShop - E-Commerce</title>
 
     <style>
         * {
@@ -15,32 +15,31 @@
         }
 
         body {
-            background: #f4f4f4;
+            background: #f4f6f9;
+            color: #333;
         }
 
         header {
-            background: #222;
+            background: #172554;
             color: white;
-            padding: 20px 7%;
+            padding: 20px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
         }
 
         header h1 {
-            color: #ff9800;
+            color: #facc15;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin: 10px;
+            margin-left: 20px;
         }
 
         .hero {
-            background: linear-gradient(120deg, #222, #555);
+            background: linear-gradient(120deg, #2563eb, #172554);
             color: white;
             text-align: center;
             padding: 65px 20px;
@@ -51,26 +50,12 @@
             margin-bottom: 15px;
         }
 
-        .hero button {
-            background: #ff9800;
-            border: none;
-            padding: 12px 25px;
-            margin-top: 20px;
-            cursor: pointer;
-            font-size: 16px;
-            border-radius: 5px;
-        }
-
         .container {
-            padding: 40px 7%;
+            padding: 40px 5%;
         }
 
-        .search {
-            width: 100%;
-            padding: 13px;
-            margin-bottom: 30px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+        .container h2 {
+            margin-bottom: 25px;
         }
 
         .products {
@@ -82,49 +67,46 @@
 
         .product {
             background: white;
-            padding: 15px;
-            text-align: center;
+            padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 2px 8px #ddd;
+            text-align: center;
+            box-shadow: 0 3px 12px #00000015;
         }
 
         .product img {
             width: 100%;
-            height: 190px;
+            height: 180px;
             object-fit: contain;
         }
 
         .product h3 {
-            margin: 15px 0 10px;
+            margin: 15px 0;
         }
 
         .price {
-            color: #e67e22;
+            color: #2563eb;
             font-size: 20px;
             font-weight: bold;
-            margin: 10px;
+            margin: 12px;
         }
 
         button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 5px;
             cursor: pointer;
         }
 
-        .add-btn {
-            background: #222;
-            color: white;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 5px;
-        }
-
-        .add-btn:hover {
-            background: #ff9800;
+        button:hover {
+            background: #172554;
         }
 
         .cart {
             background: white;
-            margin-top: 35px;
             padding: 25px;
+            margin-top: 35px;
             border-radius: 10px;
         }
 
@@ -136,21 +118,19 @@
             border-bottom: 1px solid #ddd;
         }
 
-        .cart button {
-            padding: 5px 10px;
+        .remove {
+            background: #dc2626;
+            padding: 6px 10px;
         }
 
-        .checkout {
-            background: #ff9800;
-            border: none;
-            padding: 12px 25px;
-            margin-top: 15px;
-            border-radius: 5px;
-            font-size: 16px;
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
         }
 
         footer {
-            background: #222;
+            background: #172554;
             color: white;
             text-align: center;
             padding: 20px;
@@ -160,10 +140,15 @@
         @media(max-width: 600px) {
             header {
                 flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
             }
 
             .hero h2 {
-                font-size: 26px;
+                font-size: 27px;
             }
         }
     </style>
@@ -171,135 +156,124 @@
 
 <body>
 
-    <!-- Header -->
     <header>
-        <h1>ShopEase</h1>
+        <h1>MyShop</h1>
 
         <nav>
-            <a href="#">Home</a>
+            <a href="#home">Home</a>
             <a href="#products">Products</a>
-            <a href="#cart">Cart 🛒 (<span id="cart-count">0</span>)</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h2>Welcome to ShopEase</h2>
-        <p>Discover amazing products at the best prices!</p>
-        <button onclick="scrollToProducts()">
-            Shop Now
-        </button>
+    <section class="hero" id="home">
+        <h2>Welcome to MyShop</h2>
+        <p>Best Products at Best Prices!</p>
     </section>
 
-    <!-- Products Section -->
     <section class="container" id="products">
 
         <h2>Our Products</h2>
-        <br>
 
-        <input
-            type="text"
-            class="search"
-            id="search"
-            placeholder="Search products..."
-            oninput="searchProducts()"
-        >
+        <div class="products" id="product-list"></div>
 
-        <div class="products" id="product-list">
-
-            <div class="product" data-name="Laptop">
-                <img src="https://placehold.co/300x200?text=Laptop"
-                     alt="Laptop">
-                <h3>Laptop</h3>
-                <p>High performance laptop</p>
-                <div class="price">₹50,000</div>
-                <button class="add-btn"
-                    onclick="addToCart('Laptop',50000)">
-                    Add to Cart
-                </button>
-            </div>
-
-            <div class="product" data-name="Smartphone">
-                <img src="https://placehold.co/300x200?text=Phone"
-                     alt="Smartphone">
-                <h3>Smartphone</h3>
-                <p>Latest Android smartphone</p>
-                <div class="price">₹20,000</div>
-                <button class="add-btn"
-                    onclick="addToCart('Smartphone',20000)">
-                    Add to Cart
-                </button>
-            </div>
-
-            <div class="product" data-name="Headphones">
-                <img src="https://placehold.co/300x200?text=Headphones"
-                     alt="Headphones">
-                <h3>Headphones</h3>
-                <p>Wireless headphones</p>
-                <div class="price">₹2,000</div>
-                <button class="add-btn"
-                    onclick="addToCart('Headphones',2000)">
-                    Add to Cart
-                </button>
-            </div>
-
-            <div class="product" data-name="Smart Watch">
-                <img src="https://placehold.co/300x200?text=Watch"
-                     alt="Smart Watch">
-                <h3>Smart Watch</h3>
-                <p>Stylish smart watch</p>
-                <div class="price">₹3,000</div>
-                <button class="add-btn"
-                    onclick="addToCart('Smart Watch',3000)">
-                    Add to Cart
-                </button>
-            </div>
-
-        </div>
     </section>
 
-    <!-- Shopping Cart -->
     <section class="container" id="cart">
 
         <div class="cart">
-            <h2>Shopping Cart 🛒</h2>
-            <br>
+
+            <h2>Shopping Cart</h2>
 
             <div id="cart-items">
                 Your cart is empty.
             </div>
 
-            <br>
-            <h3>Total: ₹<span id="total">0</span></h3>
+            <div class="total">
+                Total: ₹<span id="total">0</span>
+            </div>
 
-            <button class="checkout" onclick="checkout()">
+            <br>
+
+            <button onclick="checkout()">
                 Proceed to Checkout
             </button>
+
         </div>
 
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p>© 2026 ShopEase. All Rights Reserved.</p>
-        <p>Online Shopping Made Easy!</p>
+        <p>© 2026 MyShop. All Rights Reserved.</p>
     </footer>
 
     <script>
 
+        const products = [
+            {
+                id: 1,
+                name: "Laptop",
+                price: 55000,
+                image: "https://placehold.co/300x200?text=Laptop"
+            },
+            {
+                id: 2,
+                name: "Smartphone",
+                price: 25000,
+                image: "https://placehold.co/300x200?text=Phone"
+            },
+            {
+                id: 3,
+                name: "Headphones",
+                price: 2000,
+                image: "https://placehold.co/300x200?text=Headphones"
+            },
+            {
+                id: 4,
+                name: "Smart Watch",
+                price: 3500,
+                image: "https://placehold.co/300x200?text=Watch"
+            }
+        ];
+
         let cart = [];
 
-        // Add product to cart
-        function addToCart(name, price) {
+        function displayProducts() {
 
-            let existing = cart.find(item => item.name === name);
+            const productList =
+                document.getElementById("product-list");
+
+            productList.innerHTML = products.map(product => `
+                <div class="product">
+
+                    <img src="${product.image}"
+                         alt="${product.name}">
+
+                    <h3>${product.name}</h3>
+
+                    <p class="price">
+                        ₹${product.price.toLocaleString("en-IN")}
+                    </p>
+
+                    <button onclick="addToCart(${product.id})">
+                        Add to Cart
+                    </button>
+
+                </div>
+            `).join("");
+        }
+
+        function addToCart(id) {
+
+            const product = products.find(p => p.id === id);
+
+            const existing = cart.find(item => item.id === id);
 
             if (existing) {
                 existing.quantity++;
             } else {
                 cart.push({
-                    name: name,
-                    price: price,
+                    ...product,
                     quantity: 1
                 });
             }
@@ -307,112 +281,83 @@
             updateCart();
         }
 
-        // Update shopping cart
+        function removeFromCart(id) {
+
+            cart = cart.filter(item => item.id !== id);
+
+            updateCart();
+        }
+
         function updateCart() {
 
-            let cartItems = document.getElementById("cart-items");
-            let total = 0;
-            let count = 0;
+            const cartItems =
+                document.getElementById("cart-items");
 
-            cartItems.innerHTML = "";
+            const cartCount =
+                document.getElementById("cart-count");
+
+            const totalElement =
+                document.getElementById("total");
+
+            cartCount.innerText = cart.reduce(
+                (sum, item) => sum + item.quantity, 0
+            );
 
             if (cart.length === 0) {
                 cartItems.innerHTML = "Your cart is empty.";
-            }
+            } else {
 
-            cart.forEach((item, index) => {
-
-                total += item.price * item.quantity;
-                count += item.quantity;
-
-                cartItems.innerHTML += `
+                cartItems.innerHTML = cart.map(item => `
                     <div class="cart-item">
+
                         <span>
-                            ${item.name} - ₹${item.price}
-                            x ${item.quantity}
+                            ${item.name} x ${item.quantity}
                         </span>
 
                         <span>
-                            <button onclick="changeQuantity(${index},1)">+</button>
-                            <button onclick="changeQuantity(${index},-1)">-</button>
-                            <button onclick="removeItem(${index})">Remove</button>
+                            ₹${(item.price * item.quantity)
+                                .toLocaleString("en-IN")}
                         </span>
+
+                        <button class="remove"
+                            onclick="removeFromCart(${item.id})">
+                            Remove
+                        </button>
+
                     </div>
-                `;
-            });
-
-            document.getElementById("total").innerText =
-                total.toLocaleString("en-IN");
-
-            document.getElementById("cart-count").innerText = count;
-        }
-
-        // Change product quantity
-        function changeQuantity(index, amount) {
-
-            cart[index].quantity += amount;
-
-            if (cart[index].quantity <= 0) {
-                cart.splice(index, 1);
+                `).join("");
             }
 
-            updateCart();
+            const total = cart.reduce(
+                (sum, item) =>
+                    sum + item.price * item.quantity, 0
+            );
+
+            totalElement.innerText =
+                total.toLocaleString("en-IN");
         }
 
-        // Remove product
-        function removeItem(index) {
-
-            cart.splice(index, 1);
-            updateCart();
-        }
-
-        // Search products
-        function searchProducts() {
-
-            let search = document
-                .getElementById("search")
-                .value.toLowerCase();
-
-            let products = document.querySelectorAll(".product");
-
-            products.forEach(product => {
-
-                let name = product.dataset.name.toLowerCase();
-
-                product.style.display =
-                    name.includes(search) ? "block" : "none";
-            });
-        }
-
-        // Scroll to products
-        function scrollToProducts() {
-
-            document.getElementById("products")
-                .scrollIntoView({behavior: "smooth"});
-        }
-
-        // Checkout
         function checkout() {
 
             if (cart.length === 0) {
-                alert("Your shopping cart is empty!");
+                alert("Your cart is empty!");
                 return;
             }
 
-            let total = cart.reduce(
-                (sum, item) => sum + item.price * item.quantity,
-                0
-            );
-
             alert(
-                "Thank you for shopping!\n" +
-                "Your total amount is ₹" +
-                total.toLocaleString("en-IN")
+                "Order placed successfully! " +
+                "Total amount: ₹" +
+                cart.reduce(
+                    (sum, item) =>
+                        sum + item.price * item.quantity, 0
+                ).toLocaleString("en-IN")
             );
 
             cart = [];
             updateCart();
         }
+
+        displayProducts();
 
     </script>
 
